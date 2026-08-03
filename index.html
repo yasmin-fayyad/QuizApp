@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>XP-Quiz</title>
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/css/bootstrap.min.css"
+    rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<div class="app-shell">
+
+
+  <!-- ================= START SCREEN ================= -->
+
+  <div id="screen-start" class="card-panel">
+
+    <div class="eyebrow">
+      WEB quiz by yasmin
+    </div>
+
+    <h1 class="title-display">
+      Web <span>Quiz</span>
+    </h1>
+
+    <p class="subtitle">
+      Test your HTML, CSS and JavaScript skills.
+      Earn XP, build streaks, use hints and hunt bugs!
+    </p>
+
+
+    <!-- Features -->
+
+    <div class="feature-grid">
+
+      <div class="feature-box">
+        <span>⚡</span>
+        <strong>XP</strong>
+        <small>Earn points</small>
+      </div>
+
+      <div class="feature-box">
+        <span>🔥</span>
+        <strong>Streak</strong>
+        <small>Keep winning</small>
+      </div>
+
+      <div class="feature-box">
+        <span>❤️</span>
+        <strong>Lives</strong>
+        <small>3 chances</small>
+      </div>
+
+      <div class="feature-box">
+        <span>👾</span>
+        <strong>Bug Hunt</strong>
+        <small>Find bugs</small>
+      </div>
+
+    </div>
+
+
+    <div class="start-info">
+
+      <div>
+        <span>Questions</span>
+        <strong>10</strong>
+      </div>
+
+      <div>
+        <span>Time / Question</span>
+        <strong>20s</strong>
+      </div>
+
+      <div>
+        <span>Starting Lives</span>
+        <strong>❤️❤️❤️</strong>
+      </div>
+
+    </div>
+
+
+    <button
+      class="btn btn-glow w-100 mb-2"
+      onclick="startQuiz()">
+
+      Start Challenge
+
+    </button>
+
+
+    <button
+      class="btn btn-outline-glow w-100"
+      onclick="showLeaderboard()">
+
+      🏆 View Leaderboard
+
+    </button>
+
+  </div>
+
+
+
+  <!-- ================= QUIZ SCREEN ================= -->
+
+  <div id="screen-quiz" class="card-panel hidden">
+
+
+    <!-- Top statistics -->
+
+    <div class="stats-row">
+
+      <div class="stat">
+        <span>⚡ XP</span>
+        <strong id="xp-value">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>🔥 Streak</span>
+        <strong id="streak-value">0</strong>
+      </div>
+
+      <div class="stat">
+        <span>❤️ Lives</span>
+        <strong id="lives-value">❤️❤️❤️</strong>
+      </div>
+
+    </div>
+
+
+    <!-- Question information -->
+
+    <div class="meta-row">
+
+      <span id="question-counter">
+        Question 1 / 10
+      </span>
+
+      <span
+        id="timer"
+        class="timer-pill">
+
+        20s
+
+      </span>
+
+    </div>
+
+
+    <!-- Progress -->
+
+    <div class="progress">
+
+      <div
+        id="progress-bar"
+        class="progress-bar"
+        style="width: 0%">
+      </div>
+
+    </div>
+
+
+    <!-- Difficulty -->
+
+    <span
+      id="difficulty-badge"
+      class="difficulty-badge diff-easy">
+
+      Easy
+
+    </span>
+
+
+    <!-- Bug Hunter -->
+
+    <div
+      id="bug-badge"
+      class="bug-badge hidden">
+
+      👾 BUG HUNTER
+
+    </div>
+
+
+    <!-- Question -->
+
+    <div
+      id="question-text"
+      class="question-text">
+
+      Loading question...
+
+    </div>
+
+
+    <!-- Code block for bug questions -->
+
+    <pre
+      id="code-block"
+      class="code-block hidden"></pre>
+
+
+    <!-- Choices -->
+
+    <div id="choices"></div>
+
+
+    <!-- Hint -->
+
+    <button
+      id="hint-button"
+      class="hint-button"
+      onclick="useHint()">
+
+      💡 Use Hint
+      <span id="hint-cost">-20 XP</span>
+
+    </button>
+
+
+    <div
+      id="hint-text"
+      class="hint-text hidden">
+    </div>
+
+
+  </div>
+
+
+
+  <!-- ================= RESULTS SCREEN ================= -->
+
+  <div id="screen-results" class="card-panel hidden">
+
+
+    <div class="eyebrow">
+      CHALLENGE COMPLETE
+    </div>
+
+
+    <h1 class="title-display">
+      Your <span>Result</span>
+    </h1>
+
+
+    <!-- Badge -->
+
+    <div
+      id="result-badge"
+      class="result-badge">
+
+      🏆
+
+    </div>
+
+
+    <h2
+      id="player-level"
+      class="player-level">
+
+      Web Explorer
+
+    </h2>
+
+
+    <p
+      id="result-message"
+      class="subtitle">
+
+      Great job!
+
+    </p>
+
+
+    <!-- XP -->
+
+    <div class="final-xp">
+
+      <span>XP</span>
+
+      <strong id="final-xp">
+        0
+      </strong>
+
+    </div>
+
+
+    <!-- Stats -->
+
+    <div class="result-stats">
+
+      <div>
+        <span>Correct</span>
+        <strong id="final-correct">0</strong>
+      </div>
+
+      <div>
+        <span>Best Streak</span>
+        <strong id="final-streak">0</strong>
+      </div>
+
+      <div>
+        <span>Hints</span>
+        <strong id="final-hints">0</strong>
+      </div>
+
+    </div>
+
+
+    <!-- Save score -->
+
+    <div class="mb-3">
+
+      <label
+        class="form-label text-white-50 small">
+
+        Save your score as
+
+      </label>
+
+
+      <div class="input-group">
+
+        <input
+          id="player-name"
+          type="text"
+          class="form-control name-input"
+          placeholder="Your name"
+          maxlength="16">
+
+
+        <button
+          class="btn btn-glow"
+          onclick="saveScore()">
+
+          Save
+
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <button
+      class="btn btn-outline-glow w-100 mb-2"
+      onclick="startQuiz()">
+
+      🔄 Play Again
+
+    </button>
+
+
+    <button
+      class="btn btn-outline-glow w-100"
+      onclick="showLeaderboard()">
+
+      🏆 View Leaderboard
+
+    </button>
+
+
+  </div>
+
+
+
+  <!-- ================= LEADERBOARD ================= -->
+
+  <div
+    id="screen-leaderboard"
+    class="card-panel hidden">
+
+
+    <div class="eyebrow">
+      THIS SESSION
+    </div>
+
+
+    <h1 class="title-display">
+      Leader<span>board</span>
+    </h1>
+
+
+    <p class="subtitle">
+      The best developers never stop learning.
+    </p>
+
+
+    <div
+      id="leaderboard-list"
+      class="leaderboard-list">
+
+    </div>
+
+
+    <button
+      class="btn btn-glow w-100"
+      onclick="goHome()">
+
+      ← Back Home
+
+    </button>
+
+
+  </div>
+
+
+  <footer class="hint">
+    Yasmin-Fayyad
+  </footer>
+
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script src="main.js"></script>
+
+
+<script
+  src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js">
+</script>
+
+
+</body>
+</html>
